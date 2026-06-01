@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FAFAF8;
+    --bg-secondary: #F2F0EC;
+    --text: #1A1917;
+    --text-muted: #7A7872;
+    --text-subtle: #B0ADA6;
+    --border: #E4E1DA;
+    --border-strong: #C8C5BC;
+    --card-surface: #F9F7F2;
+    --brand: #D4537E;
+    --brand-dim: rgba(212, 83, 126, 0.12);
+  }
+
+  .dark {
+    --bg: #111110;
+    --bg-secondary: #1C1C1A;
+    --text: #F0EDE8;
+    --text-muted: #8A8880;
+    --text-subtle: #555350;
+    --border: #2A2A28;
+    --border-strong: #3A3A38;
+    --card-surface: #F9F7F2;
+    --brand: #D4537E;
+    --brand-dim: rgba(212, 83, 126, 0.15);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-muted { color: var(--text-muted); }
+  .text-subtle { color: var(--text-subtle); }
+  .bg-app { background-color: var(--bg); }
+  .bg-secondary { background-color: var(--bg-secondary); }
+  .border-app { border-color: var(--border); }
+  .border-strong { border-color: var(--border-strong); }
+
+  .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Corner brackets — the Chroma signature UI motif */
+  .bracket-frame {
+    position: relative;
+  }
+  .bracket-frame::before,
+  .bracket-frame::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: #D4537E;
+    border-style: solid;
+  }
+  .bracket-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .bracket-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* Scan animation for processing screen */
+  @keyframes scan {
+    0% { top: 0%; opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0.8; }
+  }
+
+  .scan-line {
+    animation: scan 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 1.2s ease-in-out infinite;
+  }
+
+  @keyframes swatchReveal {
+    from { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+
+  .swatch-reveal {
+    animation: swatchReveal 0.4s ease forwards;
+  }
+}
