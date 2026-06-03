@@ -1,8 +1,9 @@
-import React, { useRef, useState } from 'react'
+import React, { useRef, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import html2canvas from 'html2canvas'
 import ChromaCard from '../components/ChromaCard'
 import { getSeasonBySlug, seasonNameToSlug } from '../lib/seasons'
+import { generatePersonalizedDescription } from '../lib/personalization'
 
 export default function Reveal() {
   const navigate = useNavigate()
@@ -22,6 +23,12 @@ export default function Reveal() {
   const palette = result.palette || seasonData?.palette || []
   const keywords = result.keywords || seasonData?.keywords || []
   const dominant = seasonData?.dominant || '#D4537E'
+  
+  // Generate personalized description based on user's features
+  const personalizedDescription = useMemo(() => 
+    generatePersonalizedDescription(result), 
+    [result]
+  )
 
   async function handleDownload() {
     if (!cardRef.current || exporting) return
@@ -131,7 +138,7 @@ export default function Reveal() {
               className="leading-relaxed mb-8"
               style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.7 }}
             >
-              {result.season_description || seasonData?.description}
+              {personalizedDescription}
             </p>
 
             {/* Palette dots */}
