@@ -5,6 +5,7 @@ import { getSeasonBySlug, seasonNameToSlug } from '../lib/seasons'
  * The Chroma Card — a physical-feeling identity card.
  * Renders identically on screen and when exported via html2canvas.
  * Always renders on #F9F7F2 regardless of dark mode.
+ * Includes user's captured photo alongside the season palette.
  */
 const ChromaCard = forwardRef(function ChromaCard({ result }, ref) {
   const slug = seasonNameToSlug(result.season)
@@ -12,6 +13,9 @@ const ChromaCard = forwardRef(function ChromaCard({ result }, ref) {
   const palette = result.palette || seasonData?.palette || []
   const dominant = seasonData?.dominant || '#D4537E'
   const descriptor = seasonData?.descriptor || result.season
+
+  // Get the captured photo from sessionStorage
+  const capturePhoto = sessionStorage.getItem('chroma_capture')
 
   const today = new Date().toLocaleDateString('en-GB', {
     day: '2-digit',
@@ -32,13 +36,37 @@ const ChromaCard = forwardRef(function ChromaCard({ result }, ref) {
         userSelect: 'none',
       }}
     >
-      {/* Swatch grid — 3×2 Pantone-style */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', height: 200 }}>
-        {(palette.length === 6 ? palette : [...palette, ...Array(6)].slice(0, 6)).map(
-          (color, i) => (
-            <div key={i} style={{ backgroundColor: color || '#E8E4DC' }} />
-          )
+      {/* Top section: Photo (left) + Palette swatches (right) */}
+      <div style={{ display: 'flex', height: 200 }}>
+        {/* User's captured photo — left side */}
+        {capturePhoto ? (
+          <img
+            src={capturePhoto}
+            alt="Your portrait"
+            style={{
+              width: '50%',
+              height: '100%',
+              objectFit: 'cover',
+              backgroundColor: '#E8E4DC',
+            }}
+          />
+        ) : (
+          <div style={{ width: '50%', backgroundColor: '#E8E4DC' }} />
         )}
+
+        {/* Color palette swatches — right side, 3 colors × 2 rows */}
+        <div style={{
+          width: '50%',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateRows: 'repeat(2, 1fr)',
+        }}>
+          {(palette.length === 6 ? palette : [...palette, ...Array(6)].slice(0, 6))
+            .slice(0, 6)
+            .map((color, i) => (
+              <div key={i} style={{ backgroundColor: color || '#E8E4DC' }} />
+            ))}
+        </div>
       </div>
 
       {/* Card footer */}
