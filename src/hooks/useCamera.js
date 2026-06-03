@@ -28,7 +28,9 @@ export function useCamera() {
 
       if (videoRef.current) {
         videoRef.current.srcObject = stream
-        await videoRef.current.play()
+        await videoRef.current.play().catch((e) => {
+          if (e.name !== 'AbortError') throw e
+        })
         setReady(true)
 
         // Start lighting detection loop

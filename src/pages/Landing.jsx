@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { preloadLandmarker } from '../lib/pipeline/faceLandmarker'
 
 const SEASON_SWATCHES = [
   '#F4C97A', '#E8863A', '#FF5F3B', '#C4D4E4',
@@ -9,6 +10,8 @@ const SEASON_SWATCHES = [
 
 export default function Landing({ darkMode, setDarkMode }) {
   const navigate = useNavigate()
+
+  useEffect(() => { preloadLandmarker() }, [])
 
   return (
     <div
@@ -98,9 +101,8 @@ export default function Landing({ darkMode, setDarkMode }) {
       </main>
 
       {/* Footer */}
-      <footer className="px-8 py-5 flex justify-between" style={{ color: 'var(--text-subtle)', fontSize: 11, letterSpacing: '0.1em' }}>
+      <footer className="px-8 py-5" style={{ color: 'var(--text-subtle)', fontSize: 11, letterSpacing: '0.1em' }}>
         <span>© {new Date().getFullYear()} Chroma</span>
-        <span>Powered by Claude</span>
       </footer>
     </div>
   )
